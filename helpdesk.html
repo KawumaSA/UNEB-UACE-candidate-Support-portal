@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Help Desk | UACE 2026 Candidate Support</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header>
+    <h1>UNEB UACE 2026 Candidate Support Portal</h1>
+  </header>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="timetable.html">Timetable</a></li>
+      <li><a href="helpdesk.html" aria-current="page">Help Desk</a></li>
+      <li><a href="guidelines.html">Exam Guidelines</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section>
+      <h2>Help Desk</h2>
+      <p>Ask anything about UNEB services, we are here to serve you.</p>
+      <p>Fields marked * are required.</p>
+
+      <form id="enquiryForm">
+        <label for="fullname">Full name *</label>
+        <input type="text" id="fullname" name="fullname" required>
+
+        <label for="email">Email *</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="phone">Telephone *</label>
+        <input type="tel" id="phone" name="phone" pattern="(\+256|0)7[0-9]{8}" placeholder="07XXXXXXXX" title="Use 07XXXXXXXX or +2567XXXXXXXX" required>
+
+        <label for="indexno">UACE index number *</label>
+        <!-- Pattern: letter U, 4 digit centre number, a slash, 3 digit candidate number. e.g. U0000/501 -->
+        <input type="text" id="indexno" name="indexno" pattern="U[0-9]{4}/[0-9]{3}" placeholder="U0000/501" title="Format: U0000/501" required>
+
+        <label for="district">District *</label>
+        <select id="district" name="district" required>
+          <option value="">-- Select district --</option>
+          <option>Kampala</option>
+          <option>Wakiso</option>
+          <option>Mukono</option>
+          <option>Masaka</option>
+          <option>Luwero</option>
+          <option>Gulu</option>
+          <option>Arua</option>
+          <option>Jinja</option>
+          <option>Mityana</option>
+          <option>Mubende</option>
+        </select>
+
+        <fieldset>
+          <legend>I am a *</legend>
+          <label><input type="radio" name="person" value="Candidate" required> Candidate</label>
+          <label><input type="radio" name="person" value="Parent"> Parent</label>
+          <label><input type="radio" name="person" value="School"> School</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Topic of enquiry * (tick at least one)</legend>
+          <label><input type="checkbox" name="topic" value="Timetable"> Timetable</label>
+          <label><input type="checkbox" name="topic" value="Materials"> Examination room materials</label>
+          <label><input type="checkbox" name="topic" value="Malpractice"> Malpractice report</label>
+          <label><input type="checkbox" name="topic" value="Other"> Other</label>
+        </fieldset>
+
+        <label for="message">Message *</label>
+        <textarea id="message" name="message" rows="5" required></textarea>
+
+        <button type="submit">Submit enquiry</button>
+        <button type="button" onclick="window.open('https://uneb.ac.ug', '_blank', 'noopener')">UNEB SITE</button>
+
+        <p id="status" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>Contact : 0800 111 427 | uneb@uneb.ac.ug</p>
+    <p>Address : Plot 35 Martyrs Way, Ntinda, Kampala, Uganda</p>
+    <p>&copy; 2026 UACE Support Portal, student prototype</p>
+  </footer>
+
+  <script>
+    const form = document.getElementById('enquiryForm');
+    const topics = form.querySelectorAll('input[name="topic"]');
+
+    // HTML can't require "at least one" checkbox, so check it here
+    function checkTopics() {
+      const ticked = [...topics].some(box => box.checked);
+      topics[0].setCustomValidity(ticked ? '' : 'Please tick at least one topic.');
+    }
+
+    topics.forEach(box => box.addEventListener('change', checkTopics));
+    checkTopics();
+
+    form.addEventListener('submit', e => {
+      e.preventDefault(); // demo only, no server
+      document.getElementById('status').textContent = 'Demo: your enquiry passed all checks. Nothing was sent.';
+      form.reset();
+      checkTopics();
+    });
+  </script>
+</body>
+</html>
